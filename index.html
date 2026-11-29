@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>404 | Flight 404 — Cabin Breach | Altitude Not Found</title>
+<meta name="description" content="Error 404: this route is descending without a destination. A falling cabin at night, open door, and skeletons in the seats.">
+<meta name="theme-color" content="#040609">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<noscript><style>#stage{opacity:1!important}.ui,#t404 *{opacity:1!important}</style></noscript>
+<style>
+:root{
+  --bone:#d8d1c5;
+  --amber:#f2a950;
+  --red:#c62d23;
+  --teal:#68dfd2;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --x:62%;
+  --y:52%;
+  --shakeX:0px;
+  --shakeY:0px;
+  --tilt:0deg;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;background:#030508;overflow:hidden;
+  color:var(--bone);font:13px/1.5 var(--mono);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+#stage{
+  position:fixed;inset:-24px;opacity:0;
+  transition:opacity 2.2s ease;
+  transform:translate3d(var(--shakeX),var(--shakeY),0) rotate(var(--tilt));
+  transform-origin:50% 50%;
+  will-change:transform,opacity;
+}
+body.go #stage{opacity:1}
+#sc{position:absolute;inset:0;width:100%;height:100%;display:block;--u:1}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#dark{
+  position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:radial-gradient(circle 40vmax at var(--x) var(--y),rgba(3,5,9,0) 0,rgba(3,5,9,.22) 52%,rgba(3,5,9,.68) 100%);
+  transition:background .35s ease;
+}
+body.off #dark{
+  background:radial-gradient(circle 18vmax at var(--x) var(--y),rgba(3,5,9,.25) 0,rgba(3,5,9,.96) 100%);
+}
+#vig{
+  position:fixed;inset:0;pointer-events:none;z-index:6;
+  box-shadow:inset 0 0 18vmax rgba(0,0,0,.82), inset 0 0 4vmax rgba(179,38,30,.12);
+}
+
+/* 404 Illusion Title */
+#t404{position:fixed;left:5vw;top:12vh;z-index:8;pointer-events:none;transition:opacity .7s}
+#t404 h1{
+  margin:0;font:400 min(38vh,23vw)/.82 var(--disp);letter-spacing:.02em;
+  color:#d4cdc0;filter:url(#worn);opacity:0;transition:opacity 2.2s;
+  text-shadow:0 0 44px #000, 0 0 18px rgba(198,45,35,.22);
+  position:relative;
+}
+#t404 h1::after{
+  content:"404";position:absolute;left:0;top:0;color:rgba(198,45,35,.32);
+  clip-path:inset(58% 0 18% 0);transform:translate(5px,-2px);
+  animation:ghost404 4.6s steps(1,end) infinite;
+}
+@keyframes ghost404{
+  0%,92%,100%{opacity:0;transform:translate(0,0)}
+  93%{opacity:.85;transform:translate(-8px,2px)}
+  95%{opacity:.6;transform:translate(9px,-3px)}
+  97%{opacity:.9;transform:translate(-4px,1px)}
+}
+#t404 .sub,#t404 .slash,#t404 .plain{opacity:0;transition:opacity 1.8s}
+#t404 .sub{
+  font:400 min(5.2vh,3.2vw)/1 var(--disp);letter-spacing:.08em;
+  transform:skewX(-9deg);color:#c4bdb0;margin-top:2vh;text-shadow:0 2px 16px #000;
+}
+#t404 .slash{display:block;width:min(36vh,24vw);height:auto;margin-top:.5vh}
+#t404 .plain{margin:1.3vh 0 0;max-width:32ch;color:#97a3ae;font-size:12px}
+body.t1 #t404 h1,body.t2 #t404 .sub,body.t2 #t404 .slash,body.t3 #t404 .plain{opacity:1}
+body.zoom #t404,body.zoom #foot{opacity:0}
+@media(max-aspect-ratio:3/2){
+  #t404{left:0;right:0;top:6.5vh;text-align:center}
+  #t404 h1{font-size:min(30vw,18vh)}
+  #t404 .sub{font-size:min(5.8vw,3.2vh)}
+  #t404 .slash{margin:0 auto}
+  #t404 .plain{margin:1vh auto 0}
+}
+
+/* Captions & UI */
+#say{
+  position:fixed;left:0;right:0;bottom:18vh;z-index:9;text-align:center;
+  font:400 clamp(38px,7.6vw,98px)/.95 var(--disp);letter-spacing:.04em;
+  pointer-events:none;opacity:0;transition:opacity .75s;
+  text-shadow:0 4px 30px #000, 0 0 18px rgba(0,0,0,.95);
+}
+#say.on{opacity:1}
+#say span{display:block}
+#say .r{color:#cf392f}
+#say .a{color:#f2a950}
+
+.ui{position:fixed;z-index:10;opacity:0;transition:opacity 1.4s}
+body.t3 .ui{opacity:1}
+#tag{
+  top:max(16px,env(safe-area-inset-top));left:20px;letter-spacing:.18em;font-size:12px;
+  color:#cfc8ba;display:flex;align-items:center;gap:14px;pointer-events:none;
+}
+#tag::after{content:"";width:10vw;height:1px;background:linear-gradient(90deg,#cfc8ba66,transparent)}
+
+#hud{
+  top:max(12px,env(safe-area-inset-top));right:16px;
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;
+}
+.btn{
+  font:500 12px var(--mono);color:var(--bone);
+  background:rgba(9,12,17,.78);border:1px solid #5e201b;
+  border-radius:3px;padding:7px 12px;cursor:pointer;
+  transition:border-color .2s, background .2s, transform .15s;
+}
+.btn:hover{border-color:var(--amber);background:rgba(18,22,30,.9)}
+.btn:active{transform:scale(.97)}
+.btn[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
+
+#altBadge{
+  font:500 11px var(--mono);letter-spacing:.08em;color:#f2a950;
+  background:rgba(12,8,8,.78);border:1px solid rgba(198,45,35,.45);
+  border-radius:3px;padding:7px 10px;pointer-events:none;
+}
+
+#foot{
+  left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));
+  display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;align-items:center;
+  font-size:12px;color:#aba598;letter-spacing:.06em;text-align:center;
+  padding:0 12px;transition:opacity .7s,opacity 1.4s;
+}
+#ft{transition:opacity .3s}
+#home{color:var(--bone);text-decoration:none;border-bottom:1px solid #8a5a2a;padding:6px 2px}
+#home:hover{color:var(--amber)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* SVG Objects */
+#sc text{font-family:var(--mono)}
+#sc .disp{font-family:var(--disp)}
+.obj{cursor:pointer;outline:none}
+.hit{fill:transparent}
+.ring{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 6;opacity:0;transition:opacity .2s}
+.obj:focus-visible .ring{opacity:.95}
+.dot,.core{visibility:hidden}
+.core{fill:var(--amber);opacity:.85}
+.dot{
+  fill:none;stroke:var(--amber);stroke-width:2;
+  transform-box:fill-box;transform-origin:center;
+  animation:pl 2.6s ease-out infinite;
+}
+.ready .obj:not(.done) .dot,.ready .obj:not(.done) .core{visibility:visible}
+@keyframes pl{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+
+.lbl{
+  font-size:calc(12.5px*var(--u));fill:#efe5d0;opacity:0;transition:opacity .22s;
+  paint-order:stroke;stroke:#020305;stroke-width:calc(4.2px*var(--u));
+  stroke-linejoin:round;letter-spacing:.1em;pointer-events:none;
+}
+.obj:hover .lbl,.obj:focus-visible .lbl{opacity:1}
+.obj.done .lbl{display:none}
+@media(hover:none){.ready .obj:not(.done) .lbl{opacity:.85}}
+
+/* Atmospheric animations */
+.flick{transition:opacity .12s;animation:fl 6.5s linear infinite}
+@keyframes fl{
+  0%,100%{opacity:1}6%{opacity:.9}7%{opacity:.35}8%{opacity:.95}
+  38%{opacity:.98}39%{opacity:.55}40.5%{opacity:1}74%{opacity:.85}75%{opacity:1}
+}
+body.off .flick{opacity:0!important;animation:none}
+
+.cloudA{animation:clA 14s linear infinite}
+.cloudB{animation:clB 9s linear infinite}
+@keyframes clA{from{transform:translateX(260px)}to{transform:translateX(-1900px)}}
+@keyframes clB{from{transform:translateX(120px) translateY(-10px)}to{transform:translateX(-2100px) translateY(25px)}}
+
+.sway{transform-box:fill-box;transform-origin:top center;animation:sw 3.8s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+
+.skelBreath{transform-box:fill-box;transform-origin:bottom center;animation:sb 4.4s ease-in-out infinite alternate}
+@keyframes sb{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(2px) rotate(.8deg)}}
+
+.gl{animation:gl .4s steps(1,end)}
+@keyframes gl{
+  0%{transform:none}20%{transform:translate(-10px,3px) skewX(2.5deg)}
+  40%{transform:translate(8px,-3px)}60%{transform:translate(-5px,2px) skewX(-2deg)}
+  80%{transform:translate(4px,0)}100%{transform:none}
+}
+.gl2{animation:gl2 .35s steps(1,end)}
+@keyframes gl2{
+  0%{transform:none}25%{transform:translate(-6px,1px)}
+  50%{transform:translate(5px,-1px)}75%{transform:translate(-3px,0)}100%{transform:none}
+}
+
+/* Scare & Ending */
+#scare{position:fixed;inset:0;z-index:50;background:#000;display:none}
+#scare.on{display:block}
+#scare svg{width:100%;height:100%;display:block}
+#scare.on svg{animation:lunge .52s ease-in forwards}
+@keyframes lunge{from{transform:scale(.88)}to{transform:scale(1.18)}}
+
+#blk{position:fixed;inset:0;z-index:55;background:#000;opacity:0;pointer-events:none;transition:opacity .18s}
+#blk.on{opacity:1;pointer-events:auto}
+
+#end{
+  position:fixed;inset:0;z-index:60;display:none;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;background:#000;padding:24px;
+}
+#end.on{display:flex}
+#end h2,#end h3{
+  margin:0;font:400 clamp(44px,9vw,120px)/1 var(--disp);
+  letter-spacing:.05em;opacity:0;transition:opacity 1.3s;
+}
+#end h3{color:#c62d23;font-size:clamp(30px,5.5vw,70px);margin-top:12px}
+#end p{
+  margin:34px 0 0;opacity:0;transition:opacity 1.3s;
+  display:flex;gap:26px;flex-wrap:wrap;justify-content:center;
+}
+#end .on{opacity:1}
+#end a,#end button{
+  font:500 13px var(--mono);color:var(--bone);background:none;border:0;
+  border-bottom:1px solid #8a5a2a;padding:8px 2px;cursor:pointer;
+  text-decoration:none;letter-spacing:.06em;
+}
+#end a:hover,#end button:hover{color:var(--amber)}
+
+.headTurn{transform-box:fill-box;transform-origin:50% 95%;animation:ht 11s ease-in-out infinite}
+@keyframes ht{0%,58%{transform:rotate(-7deg)}61%{transform:rotate(22deg)}63%{transform:rotate(18deg)}72%,100%{transform:rotate(-7deg)}}
+.blink{animation:bk 5s steps(1,end) infinite}@keyframes bk{0%,84%,100%{opacity:0}86%,89%{opacity:.95}}
+.mistA{animation:ms 20s ease-in-out infinite alternate}.mistB{animation:ms 27s ease-in-out infinite alternate-reverse}@keyframes ms{to{transform:translateX(240px)}}
+#vig{animation:hb 1.5s ease-in-out infinite}
+@keyframes hb{0%,100%{box-shadow:inset 0 0 18vmax rgba(0,0,0,.82),inset 0 0 4vmax rgba(179,38,30,.1)}14%{box-shadow:inset 0 0 18vmax rgba(0,0,0,.9),inset 0 0 9vmax rgba(179,38,30,.4)}28%{box-shadow:inset 0 0 18vmax rgba(0,0,0,.82),inset 0 0 5vmax rgba(179,38,30,.15)}}
+#grain{position:fixed;inset:-50%;z-index:7;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .5s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+#intro{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 55%,#151d25,#020304 72%);overflow:hidden;transition:opacity .4s}
+#spd{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;will-change:transform;filter:drop-shadow(0 8px 10px #000)}
+#spd svg{width:100%;height:100%;overflow:visible}
+#iflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#skip{position:absolute;right:16px;bottom:16px;font:500 11px var(--mono);color:#6c7782;background:none;border:1px solid #2a3139;padding:6px 10px;cursor:pointer}
+body.slam #t404 h1{animation:slam .55s steps(1,end)}
+@keyframes slam{0%{transform:scale(2.2);color:#c62d23}30%{transform:scale(1.25) translateX(-12px)}60%{transform:scale(1.08) translateX(8px);color:#c62d23}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.headTurn,.blink,.mistA,.mistB,#vig,#grain{animation:none!important}
+  .flick,.cloudA,.cloudB,.sway,.skelBreath,.dot,#t404 h1::after{animation:none!important}
+  #scare.on svg{animation:none!important}
+  #stage,#t404 h1{transition-duration:.01s}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="worn" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.3" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="t"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="g"/>
+    <feDisplacementMap in="t" in2="g" scale="3"/>
+  </filter>
+</svg>
+
+<div id="stage">
+<svg id="sc" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A descending airplane cabin at night with an open door rushing with wind and clouds, and skeletons strapped into seats. Interactive objects: 404 flight display, skeleton in seat 4A, skeleton in seat 4B, cabin manifest ticket, and the open cabin door.">
+<defs>
+  <linearGradient id="gVoid" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900">
+    <stop offset="0" stop-color="#05080d"/>
+    <stop offset=".55" stop-color="#0e1620"/>
+    <stop offset="1" stop-color="#040609"/>
+  </linearGradient>
+  <linearGradient id="gCabinWall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#171f28"/>
+    <stop offset=".6" stop-color="#10161d"/>
+    <stop offset="1" stop-color="#080b0f"/>
+  </linearGradient>
+  <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1c232b"/>
+    <stop offset="1" stop-color="#07090c"/>
+  </linearGradient>
+  <radialGradient id="gLamp">
+    <stop offset="0" stop-color="#ffdca8" stop-opacity=".82"/>
+    <stop offset=".3" stop-color="#f2a950" stop-opacity=".28"/>
+    <stop offset="1" stop-color="#f2a950" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gRed">
+    <stop offset="0" stop-color="#ff3b2a" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#ff3b2a" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gTeal">
+    <stop offset="0" stop-color="#68dfd2" stop-opacity=".24"/>
+    <stop offset="1" stop-color="#68dfd2" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gWindBeam" x1="1" y1="0" x2="0" y2="0">
+    <stop offset="0" stop-color="#9ec3de" stop-opacity=".34"/>
+    <stop offset=".6" stop-color="#6c8fa8" stop-opacity=".1"/>
+    <stop offset="1" stop-color="#6c8fa8" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="4" height="1.4" fill="#000" opacity=".35"/>
+  </pattern>
+</defs>
+
+<!-- Outer Sky & Rushing Clouds visible through the OPEN DOOR -->
+<rect x="-400" y="-400" width="2400" height="1700" fill="url(#gVoid)"/>
+<g id="skyStars"></g>
+<g class="cloudA" opacity=".35">
+  <ellipse cx="420" cy="240" rx="280" ry="44" fill="#5e7c96"/>
+  <ellipse cx="920" cy="410" rx="340" ry="52" fill="#466078"/>
+  <ellipse cx="1450" cy="290" rx="260" ry="38" fill="#6b8ba6"/>
+</g>
+<g class="cloudB" opacity=".25">
+  <ellipse cx="640" cy="520" rx="320" ry="48" fill="#3a5166"/>
+  <ellipse cx="1220" cy="610" rx="290" ry="42" fill="#4e6b85"/>
+</g>
+<!-- Diagonal falling streaks outside -->
+<g id="outsideStreaks" stroke="#9ec3de" stroke-width="1.3" opacity=".28"></g>
+
+<!-- Fuselage Interior Shell -->
+<path d="M-200 130 Q780 30 1750 130 L1750 920 L-200 920 Z" fill="url(#gCabinWall)"/>
+<!-- Ribbed fuselage frames -->
+<g id="ribs" stroke="#232d38" stroke-width="4" fill="none" opacity=".75"></g>
+
+<!-- Overhead luggage bins & emergency lights -->
+<path d="M-120 215 Q780 145 1680 215 L1680 285 Q780 225 -120 285 Z" fill="#0d1218" stroke="#242e39" stroke-width="2"/>
+<circle cx="480" cy="242" r="95" fill="url(#gLamp)" class="flick"/>
+<circle cx="480" cy="242" r="5" fill="#ffe7bc" class="flick"/>
+<circle cx="960" cy="228" r="110" fill="url(#gRed)" class="flick" style="animation-delay:-1.7s"/>
+<circle cx="960" cy="228" r="4.5" fill="#ff5442" class="flick" style="animation-delay:-1.7s"/>
+
+<!-- Cabin Floor -->
+<polygon points="-200,665 1750,665 1820,940 -260,940" fill="url(#gFloor)"/>
+<line x1="-200" y1="665" x2="1750" y2="665" stroke="#2d3844" stroke-width="2.5"/>
+<!-- Aisle track lines -->
+<path d="M520 665 L210 920 M1040 665 L1390 920" stroke="#364352" stroke-width="2" opacity=".55"/>
+
+<!-- Row of Seats with SKELETONS sitting in them -->
+<!-- Background Skeleton (Row 3 - 3C) -->
+<g transform="translate(875 655) scale(.62)" opacity=".65" class="skelBreath">
+  <path d="M-38 -150 L26 -150 L36 -20 L-28 -20 Z" fill="#131920" stroke="#25303c" stroke-width="2"/>
+  <rect x="-32" y="-22" width="68" height="14" rx="3" fill="#1a222c"/>
+  <!-- Skeleton torso & skull -->
+  <path d="M-6 -125 L4 -65" stroke="#b9b2a4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-18 -112 Q1 -118 16 -110 M-16 -100 Q1 -106 14 -98 M-14 -88 Q1 -93 12 -86" stroke="#b9b2a4" stroke-width="3.5" fill="none"/>
+  <ellipse cx="-2" cy="-146" rx="16" ry="20" fill="#c8c1b3"/>
+  <circle cx="-7" cy="-148" r="3.5" fill="#090c10"/><circle cx="4" cy="-148" r="3.5" fill="#090c10"/>
+</g>
+
+<g id="moreSeats"></g>
+<g class="mistA" opacity=".55" pointer-events="none"><ellipse cx="200" cy="650" rx="380" ry="46" fill="url(#gTeal)"/><ellipse cx="900" cy="690" rx="420" ry="50" fill="url(#gTeal)"/></g>
+<g class="mistB" opacity=".45" pointer-events="none"><ellipse cx="500" cy="700" rx="460" ry="40" fill="url(#gTeal)"/><ellipse cx="1000" cy="640" rx="380" ry="44" fill="url(#gTeal)"/></g>
+<!-- Interactive Skeleton 1: Seat 4A (Foreground Left-Center) -->
+<g id="skelA" class="obj skelBreath" tabindex="0" role="button" aria-label="Skeleton strapped into Seat 4A. Inspect skeleton.">
+  <rect class="hit" x="455" y="425" width="155" height="265"/>
+  <!-- Seat frame & headrest -->
+  <path d="M475 450 Q525 438 565 454 L575 620 L485 620 Z" fill="#141b23" stroke="#2b3745" stroke-width="2.5"/>
+  <path d="M482 615 L592 615 L598 636 L486 636 Z" fill="#1b242f" stroke="#313f4f" stroke-width="2"/>
+  <rect x="502" y="636" width="14" height="52" fill="#0c1015"/>
+  <rect x="568" y="636" width="14" height="52" fill="#0c1015"/>
+
+  <!-- Skeleton pelvis, spine, ribs -->
+  <ellipse cx="534" cy="596" rx="22" ry="12" fill="#cfc8ba"/>
+  <path d="M532 586 Q526 548 528 514" stroke="#d8d1c5" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+  <!-- Ribcage -->
+  <g stroke="#d8d1c5" stroke-width="4.5" fill="none" stroke-linecap="round">
+    <path d="M508 524 Q528 516 550 525"/>
+    <path d="M505 536 Q528 528 552 537"/>
+    <path d="M507 548 Q528 541 549 549"/>
+    <path d="M511 560 Q528 554 545 561"/>
+  </g>
+  <!-- Clavicles & arms -->
+  <path d="M504 514 L554 514" stroke="#d8d1c5" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M502 515 L492 562 L512 594" stroke="#c7c0b2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M555 515 L568 560 L554 596" stroke="#c7c0b2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Femurs sitting on seat -->
+  <path d="M522 604 L568 616 L584 662" stroke="#d8d1c5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M542 606 L586 618 L598 665" stroke="#c2bbb0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Seatbelt strap across lap -->
+  <path d="M490 604 L584 622" stroke="#f2a950" stroke-width="4" opacity=".78"/>
+  <rect x="532" y="608" width="12" height="9" rx="1.5" fill="#9ea7b0"/>
+
+  <!-- Skull (tilted slightly) -->
+  <g id="skullA" transform="translate(526 486) rotate(-9)">
+    <ellipse cx="0" cy="0" rx="22" ry="26" fill="#dcd5c8"/>
+    <path d="M-14 14 L-12 29 L12 29 L14 15 Z" fill="#c9c2b5"/>
+    <!-- Eye sockets -->
+    <ellipse cx="-8" cy="-3" rx="5.5" ry="6.5" fill="#07090d"/>
+    <ellipse cx="8" cy="-3" rx="5.5" ry="6.5" fill="#07090d"/>
+    <circle id="eyeGlowA" cx="-8" cy="-2" r="1.6" fill="#ff4d3d" opacity="0"/>
+    <circle id="eyeGlowA2" cx="8" cy="-2" r="1.6" fill="#ff4d3d" opacity="0"/>
+    <!-- Nasal cavity & teeth -->
+    <polygon points="0,3 -3,10 3,10" fill="#181e26"/>
+    <path d="M-9 20 H9 M-6 17 V23 M0 17 V23 M6 17 V23" stroke="#181e26" stroke-width="1.5"/>
+  </g>
+
+  <!-- Swaying oxygen mask -->
+  <g class="sway" style="transform-origin:542px 265px">
+    <line x1="542" y1="265" x2="548" y2="462" stroke="#9aa5b1" stroke-width="1.4" stroke-dasharray="3 2" opacity=".7"/>
+    <ellipse id="maskA" cx="548" cy="470" rx="11" ry="8" fill="#d8e6f0" opacity=".72" stroke="#5b6e82" stroke-width="1.5"/>
+  </g>
+
+  <rect class="ring" x="455" y="425" width="155" height="265" rx="6"/>
+  <circle class="dot" cx="532" cy="520" r="12"/><circle class="core" cx="532" cy="520" r="3"/>
+  <text class="lbl" x="532" y="412" text-anchor="middle">INSPECT SKELETON 4A</text>
+</g>
+
+<!-- Interactive Skeleton 2: Seat 4B (Next seat over) -->
+<g id="skelB" class="obj skelBreath" style="animation-delay:-1.9s" tabindex="0" role="button" aria-label="Skeleton strapped into Seat 4B. Inspect skeleton.">
+  <rect class="hit" x="620" y="435" width="145" height="255"/>
+  <path d="M635 460 Q682 448 720 462 L728 622 L642 622 Z" fill="#121820" stroke="#273240" stroke-width="2.5"/>
+  <path d="M642 618 L744 618 L750 638 L646 638 Z" fill="#18202a" stroke="#2c3947" stroke-width="2"/>
+  <rect x="658" y="638" width="13" height="48" fill="#0b0e13"/>
+  <rect x="720" y="638" width="13" height="48" fill="#0b0e13"/>
+
+  <!-- Skeleton sitting slouched -->
+  <ellipse cx="690" cy="598" rx="20" ry="11" fill="#c7c0b2"/>
+  <path d="M688 588 Q694 554 686 522" stroke="#d2cbc0" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <g stroke="#d2cbc0" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M666 530 Q686 523 706 531"/>
+    <path d="M664 542 Q686 535 708 543"/>
+    <path d="M667 553 Q686 547 705 554"/>
+  </g>
+  <path d="M664 522 L708 522" stroke="#d2cbc0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M708 523 L722 566 L706 598" stroke="#bfb8aa" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M686 606 L732 618 L746 662" stroke="#d2cbc0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Skull -->
+  <g id="skullB" transform="translate(686 496) rotate(12)">
+    <ellipse cx="0" cy="0" rx="20" ry="24" fill="#d4cdc0"/>
+    <path d="M-12 13 L-10 26 L10 26 L12 14 Z" fill="#c2bbb0"/>
+    <ellipse cx="-7" cy="-3" rx="5" ry="6" fill="#07090d"/>
+    <ellipse cx="7" cy="-3" rx="5" ry="6" fill="#07090d"/>
+    <polygon points="0,3 -2.5,9 2.5,9" fill="#181e26"/>
+  </g>
+
+  <rect class="ring" x="620" y="435" width="145" height="255" rx="6"/>
+  <circle class="dot" cx="692" cy="525" r="12"/><circle class="core" cx="692" cy="525" r="3"/>
+  <text class="lbl" x="692" y="422" text-anchor="middle">INSPECT SKELETON 4B</text>
+</g>
+
+<!-- Interactive 404 Cabin Display / Transponder -->
+<g id="disp404" class="obj" tabindex="0" role="button" aria-label="Cabin status display showing Error 404. Read display.">
+  <rect class="hit" x="785" y="255" width="275" height="175"/>
+  <ellipse cx="922" cy="342" rx="185" ry="130" fill="url(#gTeal)" pointer-events="none"/>
+  <rect x="795" y="265" width="254" height="154" rx="6" fill="#0b1015" stroke="#2c3742" stroke-width="3"/>
+  <text x="810" y="287" font-size="10.5" fill="#778996" letter-spacing="1.2">FLT 404 // TRANSPONDER</text>
+  <g id="dScreen">
+    <rect x="808" y="298" width="228" height="110" fill="#041110" stroke="#143a3e"/>
+    <g id="dTextGroup">
+      <text x="820" y="330" font-size="20" font-weight="500">
+        <tspan fill="#7fe8d8">ALTITUDE:</tspan> <tspan fill="#e5392b">404</tspan>
+      </text>
+      <g id="dInfo1" opacity="0" style="transition:opacity .65s" font-size="14" fill="#d3f2ec">
+        <text x="820" y="356">DESTINATION: NOT FOUND</text>
+        <text x="820" y="378">DESCENT RATE: UNBOUNDED</text>
+        <text x="820" y="398">CABIN DOOR: OPEN</text>
+      </g>
+      <g id="dInfo2" opacity="0" style="transition:opacity .65s" font-size="19" font-weight="500" fill="#f1ead9">
+        <text x="820" y="362">YOU ALREADY</text>
+        <text x="820" y="388" fill="#e5392b">MISSED THE LANDING.</text>
+      </g>
+    </g>
+    <rect x="808" y="298" width="228" height="110" fill="url(#scan)" pointer-events="none"/>
+  </g>
+  <rect class="ring" x="790" y="260" width="264" height="164" rx="8"/>
+  <circle class="dot" cx="922" cy="436" r="12"/><circle class="core" cx="922" cy="436" r="3"/>
+  <text class="lbl" x="922" y="458" text-anchor="middle">READ 404 TRANSPONDER</text>
+</g>
+
+<!-- Interactive Crumpled Boarding Pass / Manifest on Floor/Seat -->
+<g id="pass" class="obj" tabindex="0" role="button" aria-label="A torn boarding pass on the cabin floor. Inspect pass.">
+  <rect class="hit" x="755" y="715" width="165" height="90"/>
+  <rect class="ring" x="755" y="715" width="165" height="90" rx="4"/>
+  <g transform="translate(838 760) rotate(-7)">
+    <path d="M-68 -26 L68 -28 L70 24 L-66 28 L-70 6 Z" fill="#c4aa82" stroke="#6f5b3c" stroke-width="1.3"/>
+    <path d="M-58 -18 H32 M-58 -12 H14" stroke="#6f5b3c" stroke-width="1.4" opacity=".55"/>
+    <g id="passTxt" opacity="0" style="transition:opacity .8s" font-size="8.2" fill="#281d11" font-weight="500">
+      <text x="-58" y="-2">SEAT: 404 // PASSENGER: NONE</text>
+      <text x="-58" y="10">ROUTE: NO RETURN</text>
+      <text x="-58" y="22" fill="#7a1c15">STATUS: IN FREEFALL</text>
+    </g>
+    <circle cx="54" cy="12" r="8" fill="#6b1d17" opacity=".32"/>
+  </g>
+  <circle class="dot" cx="838" cy="760" r="12"/><circle class="core" cx="838" cy="760" r="3"/>
+  <text class="lbl" x="838" y="704" text-anchor="middle">INSPECT BOARDING PASS</text>
+</g>
+
+<!-- OPEN CABIN DOOR (Right side: torn/open into rushing night sky & clouds) -->
+<g id="doorZone" class="obj" tabindex="0" role="button" aria-label="Open cabin door with rushing wind and darkness outside. Approach or breach.">
+  <rect class="hit" x="1135" y="175" width="350" height="535"/>
+  <!-- Open doorway aperture showing dark sky & wind cone -->
+  <path d="M1165 215 L1435 205 L1455 705 L1165 695 Z" fill="#04070c" stroke="#364352" stroke-width="4"/>
+  <polygon points="1435,215 1165,310 1165,640 1435,695" fill="url(#gWindBeam)"/>
+  <!-- Swung-open heavy door panel -->
+  <g id="openDoorLeaf" transform="translate(1435 205)">
+    <polygon points="0,0 135,38 148,510 0,500" fill="#182029" stroke="#475769" stroke-width="2.5"/>
+    <rect x="28" y="65" width="76" height="120" rx="4" fill="#0b1016" stroke="#2c3846" stroke-width="2"/>
+    <rect x="28" y="220" width="76" height="220" rx="4" fill="#121820" stroke="#283340" stroke-width="2"/>
+  </g>
+  <!-- Red exit light above open door -->
+  <ellipse cx="1300" cy="186" rx="115" ry="52" fill="url(#gRed)" pointer-events="none"/>
+  <rect x="1256" y="166" width="88" height="32" rx="3" fill="#3a0b09" stroke="#160708" stroke-width="2"/>
+  <text class="disp" x="1300" y="190" text-anchor="middle" font-size="26" fill="#ff5442" letter-spacing="2">404 EXIT</text>
+
+  <rect class="ring" x="1155" y="195" width="320" height="515" rx="6"/>
+  <circle class="dot" cx="1295" cy="450" r="13"/><circle class="core" cx="1295" cy="450" r="3.5"/>
+  <text class="lbl" x="1295" y="152" text-anchor="middle">OPEN DOOR / STEP OUT</text>
+</g>
+</svg>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+<div id="dark"></div>
+</div>
+<div id="vig"></div>
+<div id="grain"></div>
+<div id="intro" aria-hidden="true"><div id="spd"><svg viewBox="-100 -100 200 200"><g id="legs" fill="none" stroke-linecap="round" stroke-linejoin="round"></g><ellipse cx="0" cy="24" rx="19" ry="26" fill="#17181c" stroke="#7b8794" stroke-width="1.2"/><ellipse cx="-5" cy="16" rx="5" ry="9" fill="#2a2d33"/><circle cy="-8" r="13" fill="#1d1f24" stroke="#7b8794" stroke-width="1.2"/><circle cx="-5" cy="-14" r="2.2" fill="#ff3b2a"/><circle cx="5" cy="-14" r="2.2" fill="#ff3b2a"/><circle cx="-10" cy="-10" r="1.4" fill="#ff3b2a"/><circle cx="10" cy="-10" r="1.4" fill="#ff3b2a"/></svg></div><div id="iflash"></div><button id="skip">Skip</button></div>
+
+<div id="t404">
+  <h1>404</h1>
+  <div class="sub">THIS ALTITUDE DOESN'T EXIST.</div>
+  <svg class="slash" viewBox="0 0 300 12" aria-hidden="true">
+    <path d="M2 8C60 3 140 9 298 2" stroke="#9e1f18" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <p class="plain">Flight 404 has no destination. Inspect the cabin, the skeletons, or the open door.</p>
+</div>
+
+<div id="say" aria-hidden="true"></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+
+<div class="ui" id="tag">404 / CABIN IN FREEFALL</div>
+<div class="ui" id="hud">
+  <span id="altBadge">ALT 40400 FT · -14200 FPM</span>
+  <button class="btn" id="turbBtn" aria-pressed="false">Brace: OFF</button>
+  <button class="btn" id="snd" aria-pressed="false">Sound: OFF</button>
+</div>
+<footer class="ui" id="foot">
+  <span id="ft">02:17 AM, Flight 404 — Door Open</span>
+  <a id="home" href="/">Pull Up (Home)</a>
+</footer>
+
+<!-- Jump-scare / Breach overlay -->
+<div id="scare" aria-hidden="true">
+  <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="skGrad" cx="50%" cy="44%" r="55%">
+        <stop offset="0" stop-color="#e5dfd3"/>
+        <stop offset=".6" stop-color="#8f8b84"/>
+        <stop offset="1" stop-color="#181b20"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="600" fill="#020304"/>
+    <path d="M200 24C295 24 342 115 330 238L376 600H24L70 238C58 115 105 24 200 24Z" fill="#070a0e" stroke="#222933" stroke-width="3"/>
+    <ellipse cx="202" cy="238" rx="76" ry="118" fill="url(#skGrad)"/>
+    <ellipse cx="168" cy="212" rx="17" ry="26" fill="#020304"/>
+    <ellipse cx="238" cy="210" rx="17" ry="26" fill="#020304"/>
+    <circle cx="168" cy="214" r="3.5" fill="#ff4738"/>
+    <circle cx="238" cy="214" r="3.5" fill="#ff4738"/>
+    <polygon points="203,234 195,256 211,256" fill="#090c10"/>
+    <path d="M158 294 H248 M172 282 V306 M188 282 V306 M204 282 V306 M220 282 V306 M236 282 V306" stroke="#090c10" stroke-width="3.5"/>
+    <rect y="182" width="400" height="8" fill="#fff" opacity=".06"/>
+    <rect y="310" width="400" height="5" fill="#fff" opacity=".05"/>
+  </svg>
+</div>
+<div id="blk"></div>
+
+<div id="end" role="dialog" aria-label="You stepped through the open door">
+  <h2 id="e1">YOU STEPPED INTO THE 404.</h2>
+  <h3 id="e2">NO GROUND FOUND.</h3>
+  <p id="e3">
+    <button id="back">Climb back into the cabin</button>
+    <a href="/">Take me home</a>
+  </p>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg", B=document.body;
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let seed=404;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const tw=(ms,f,e=x=>x)=>new Promise(r=>{
+  if(RM||!ms){f(1);return r()}
+  const s=performance.now(),k=n=>{
+    const t=Math.min(1,(n-s)/ms);f(e(t));t<1?requestAnimationFrame(k):r();
+  };
+  requestAnimationFrame(k);
+});
+const wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,250):ms));
+const S={lock:false,scared:false,braced:false,inspected:0};
+
+/* ---------- Procedural Cabin & Sky Scenery ---------- */
+(()=>{
+  const st=$('#skyStars');
+  for(let i=0;i<55;i++){
+    el(st,'circle',{
+      cx:1170+rnd()*290, cy:210+rnd()*480,
+      r:(rnd()*1.4+.4).toFixed(1),
+      fill:'#dce9f5', opacity:(rnd()*.5+.15).toFixed(2)
+    });
+  }
+  const os=$('#outsideStreaks');
+  for(let i=0;i<24;i++){
+    const x1=1175+rnd()*250, y1=220+rnd()*420;
+    el(os,'line',{
+      x1:x1|0, y1:y1|0, x2:(x1-45-rnd()*55)|0, y2:(y1-95-rnd()*110)|0
+    });
+  }
+  const ribs=$('#ribs');
+  for(let x=60;x<=1120;x+=175){
+    el(ribs,'path',{d:`M${x} 115 Q${x+18} 410 ${x-12} 668`});
+  }
+})();
+
+/* ---------- More seats (procedural rows) ---------- */
+(()=>{
+  const skel=o=>`<g class="skelBreath" style="animation-delay:${-o.d}s">
+  <ellipse cy="-92" rx="22" ry="12" fill="#cfc8ba"/>
+  <path d="M-2 -100Q${-8+o.l} -140 -6 -174" stroke="#d8d1c5" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+  <g stroke="#d8d1c5" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M-26 -164Q-6 -172 16 -163"/><path d="M-29 -152Q-6 -160 18 -151"/><path d="M-27 -140Q-6 -147 15 -139"/><path d="M-23 -128Q-6 -134 11 -127"/><path d="M-30 -174H20"/></g>
+  <path d="M-32 -173L-42 -126L-22 -94M21 -173L34 -128L20 -92M-12 -84L34 -72L50 -26M8 -82L52 -70L64 -22" stroke="#c7c0b2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M-44 -84L50 -66" stroke="#f2a950" stroke-width="4" opacity=".7"/>
+  <g transform="translate(${-8+o.l} -202)"><g class="${o.t?'headTurn':''}" style="animation-delay:${-o.d}s"><g transform="rotate(${o.r})"><ellipse rx="22" ry="26" fill="#dcd5c8"/><path d="M-14 14L-12 29H12L14 15Z" fill="#c9c2b5"/><ellipse cx="-8" cy="-3" rx="5.5" ry="6.5" fill="#07090d"/><ellipse cx="8" cy="-3" rx="5.5" ry="6.5" fill="#07090d"/>${o.e?'<circle class="blink" cx="-8" cy="-2" r="2" fill="#ff4d3d"/><circle class="blink" cx="8" cy="-2" r="2" fill="#ff4d3d"/>':''}<polygon points="0,3 -3,10 3,10" fill="#181e26"/><path d="M-9 20H9M-6 17V23M0 17V23M6 17V23" stroke="#181e26" stroke-width="1.5"/></g></g></g></g>`;
+  const seat=(cx,yb,sc,op)=>{
+    const o={d:rnd()*5,l:(rnd()*8-4)|0,r:(rnd()*30-15)|0,t:rnd()<.3,e:rnd()<.25,k:rnd()<.72,m:rnd()<.4};
+    return `<g transform="translate(${cx} ${yb}) scale(${sc})" opacity="${op}"><path d="M-47 -238Q0 -250 40 -234L51 -68H-49Z" fill="#141b23" stroke="#2b3745" stroke-width="3"/><path d="M-52 -73H58L64 -52H-48Z" fill="#1b242f" stroke="#313f4f" stroke-width="2.5"/><rect x="-32" y="-52" width="14" height="52" fill="#0c1015"/><rect x="34" y="-52" width="14" height="52" fill="#0c1015"/>${o.k?skel(o):''}${o.m?`<g class="sway" style="transform-origin:4px -300px"><line x1="4" y1="-300" x2="8" y2="-212" stroke="#9aa5b1" stroke-width="1.6" stroke-dasharray="3 2" opacity=".7"/><ellipse cx="8" cy="-204" rx="11" ry="8" fill="#d8e6f0" opacity=".7"/></g>`:''}</g>`;
+  };
+  let h='';
+  for(let x=20;x<1130;x+=82)h+=seat(x,632,.36,.5);
+  for(let x=40;x<1130;x+=118)h+=seat(x,652,.52,.72);
+  [39,204,369,857,1022].forEach(x=>h+=seat(x,688,1,1));
+  $('#moreSeats').innerHTML=h;
+})();
+
+/* ---------- Camera & Continuous Plane Descent Shake ---------- */
+const svg=$('#sc');
+let vb={x:0,y:0,w:1600,h:900}, zoomed=false, ct=0;
+const asp=()=>innerWidth/innerHeight;
+function base(){
+  const a=asp(), w=Math.min(1600,Math.max(1020,900*a)), h=w/a;
+  return{x:Math.min(1600-w,Math.max(0,820-w/2)), y:h>=900?900-h:(900-h)/2, w, h};
+}
+function setVB(b){
+  vb=b;
+  svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.w} ${b.h}`);
+  svg.style.setProperty('--u',(b.w/innerWidth).toFixed(3));
+}
+function camTo(b,ms){
+  const id=++ct, s={...vb};
+  if(RM||!ms){setVB(b);return}
+  tw(ms,t=>{if(id==ct)setVB({
+    x:s.x+(b.x-s.x)*t, y:s.y+(b.y-s.y)*t,
+    w:s.w+(b.w-s.w)*t, h:s.h+(b.h-s.h)*t
+  })},ez);
+}
+function focus(cx,cy,w,ms=1200){
+  const wm=Math.min(w,1600), h=wm/asp();
+  zoomed=true;B.classList.add('zoom');
+  camTo({x:cx-wm/2, y:cy-h/2, w:wm, h},ms);
+}
+function unfocus(ms=1000){
+  if(!zoomed)return;zoomed=false;B.classList.remove('zoom');
+  camTo(base(),ms);
+}
+setVB(base());
+
+/* ---------- Wind, Papers & Cabin Debris Canvas ---------- */
+const cv=$('#particles'), g=cv.getContext('2d');
+let W,H,D,gusts=[],papers=[],wt=0,last=performance.now(),alt=40400;
+function sizeParticles(){
+  D=Math.min(devicePixelRatio||1,1.5);
+  W=innerWidth;H=innerHeight;
+  cv.width=W*D;cv.height=H*D;
+  g.setTransform(D,0,0,D,0,0);
+  const n=Math.min(140,Math.round(W*H/11000*(RM?.3:1)));
+  gusts=Array.from({length:n},()=>({
+    x:Math.random()*W, y:Math.random()*H,
+    len:18+Math.random()*52, sp:380+Math.random()*680,
+    a:.08+Math.random()*.22
+  }));
+  papers=Array.from({length:7},()=>({
+    x:Math.random()*W, y:Math.random()*H,
+    vx:-140-Math.random()*180, vy:-50+Math.random()*140,
+    rot:Math.random()*6.28, vr:(Math.random()-.5)*6,
+    w:12+Math.random()*8, h:8+Math.random()*6
+  }));
+}
+function loop(t){
+  requestAnimationFrame(loop);
+  const dt=Math.min(.05,(t-last)/1000);last=t;wt+=dt;
+
+  // Falling cabin motion (dampened when braced)
+  if(!RM && !S.lock){
+    const amp=S.braced?1.4:5.2;
+    const sx=Math.sin(wt*7.3)*amp + Math.cos(wt*13.1)*(amp*.45);
+    const sy=Math.cos(wt*5.9)*amp + Math.sin(wt*11.7)*(amp*.5);
+    const tilt=Math.sin(wt*1.4)*(S.braced?.35:1.15);
+    document.documentElement.style.setProperty('--shakeX',sx.toFixed(1)+'px');
+    document.documentElement.style.setProperty('--shakeY',sy.toFixed(1)+'px');
+    document.documentElement.style.setProperty('--tilt',tilt.toFixed(2)+'deg');
+
+    // Descending altitude illusion
+    alt -= dt * (S.braced ? 95 : 240);
+    if(alt < 404) alt = 40400;
+    const shownAlt = (Math.round(alt/10)*10).toString().replace('4040','404');
+    $('#altBadge').textContent = `ALT ${shownAlt} FT · -${S.braced?'6400':'14800'} FPM`;
+  }
+
+  g.clearRect(0,0,W,H);
+  // Rushing wind streaks blowing leftward from open door
+  g.strokeStyle='rgba(176,204,228,.22)';
+  g.lineWidth=1;
+  g.beginPath();
+  for(const p of gusts){
+    p.x -= p.sp*dt*(S.braced?.65:1);
+    p.y -= p.sp*.22*dt;
+    if(p.x < -80 || p.y < -80){
+      p.x = W + Math.random()*140;
+      p.y = Math.random()*H*1.15;
+    }
+    g.moveTo(p.x,p.y);
+    g.lineTo(p.x+p.len,p.y+p.len*.22);
+  }
+  g.stroke();
+
+  // Floating cabin papers
+  for(const m of papers){
+    m.x += m.vx*dt;
+    m.y += (m.vy + Math.sin(wt*4+m.rot)*35)*dt;
+    m.rot += m.vr*dt;
+    if(m.x < -40){m.x = W+30;m.y = 120+Math.random()*H*.7}
+    if(m.y < -30) m.y = H+20;
+    if(m.y > H+30) m.y = -20;
+    g.save();
+    g.translate(m.x,m.y);
+    g.rotate(m.rot);
+    g.fillStyle='rgba(216,209,197,.42)';
+    g.fillRect(-m.w/2,-m.h/2,m.w,m.h);
+    g.restore();
+  }
+}
+sizeParticles();requestAnimationFrame(loop);
+let rz;
+addEventListener('resize',()=>{
+  clearTimeout(rz);
+  rz=setTimeout(()=>{if(!zoomed)setVB(base());sizeParticles()},120);
+});
+
+/* ---------- Synthesized Web Audio (Off by default) ---------- */
+let AC,Mg,NB,on=false;
+function audioInit(){
+  AC=new(window.AudioContext||window.webkitAudioContext)();
+  Mg=AC.createGain();Mg.gain.value=0;
+  const cp=AC.createDynamicsCompressor();
+  Mg.connect(cp);cp.connect(AC.destination);
+  NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);
+  const d=NB.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+
+  // Howling wind through open door
+  const windSrc=AC.createBufferSource();windSrc.buffer=NB;windSrc.loop=true;
+  const windFl=AC.createBiquadFilter();windFl.type='bandpass';windFl.frequency.value=620;windFl.Q.value=1.2;
+  const windGn=AC.createGain();windGn.gain.value=.24;
+  windSrc.connect(windFl);windFl.connect(windGn);windGn.connect(Mg);windSrc.start();
+
+  // Deep turbine / descent drone
+  [48,48.9,72].forEach((f,i)=>{
+    const o=AC.createOscillator(),gn=AC.createGain();
+    o.frequency.value=f;gn.gain.value=i<2?.055:.022;
+    o.connect(gn);gn.connect(Mg);o.start();
+  });
+}
+const env=(n,pk,a,d)=>{
+  const t=AC.currentTime;
+  n.gain.setValueAtTime(0,t);
+  n.gain.linearRampToValueAtTime(pk,t+a);
+  n.gain.exponentialRampToValueAtTime(.0001,t+a+d);
+};
+const burst=(f,type,pk,a,d)=>{
+  const s=AC.createBufferSource();s.buffer=NB;
+  const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;
+  const gn=AC.createGain();s.connect(fl);fl.connect(gn);gn.connect(Mg);
+  env(gn,pk,a,d);s.start();s.stop(AC.currentTime+a+d+.1);
+};
+const osc=(f,f2,type,pk,a,d)=>{
+  const o=AC.createOscillator(),gn=AC.createGain(),t=AC.currentTime;
+  o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+a+d);
+  o.connect(gn);gn.connect(Mg);env(gn,pk,a,d);o.start();o.stop(t+a+d+.1);
+};
+function sfx(k){
+  if(!on||!AC)return;
+  ({
+    beep:()=>osc(920,920,'square',.04,.01,.11),
+    beep2:()=>osc(260,85,'sawtooth',.075,.01,.32),
+    bone:()=>burst(1400,'bandpass',.2,.01,.18),
+    paper:()=>burst(2700,'bandpass',.22,.02,.25),
+    gust:()=>burst(750,'bandpass',.28,.08,.9),
+    cut:()=>{osc(85,26,'sine',.42,.01,.5);burst(320,'lowpass',.28,.01,.22)},
+    scare:()=>{
+      burst(1900,'bandpass',.38,.01,.5);
+      [311,330,466].forEach(f=>osc(f,f*.58,'sawtooth',.075,.01,.6));
+      osc(68,28,'sine',.45,.01,.6);
+    }
+  })[k]();
+}
+$('#snd').onclick=()=>{
+  if(!AC)audioInit();AC.resume();on=!on;
+  Mg.gain.cancelScheduledValues(AC.currentTime);
+  Mg.gain.linearRampToValueAtTime(on?.82:0,AC.currentTime+.5);
+  $('#snd').textContent='Sound: '+(on?'ON':'OFF');
+  $('#snd').setAttribute('aria-pressed',on);
+};
+
+/* ---------- Story & Interactive Handlers ---------- */
+const live=t=>{$('#live').textContent=t};
+const say=(a,ms=5000)=>{
+  const s=$('#say');
+  s.innerHTML=a.map((t,i)=>`<span class="${i===1?'r':i===2?'a':''}">${t}</span>`).join('');
+  s.classList.add('on');live(a.join(' '));
+  clearTimeout(say.t);say.t=setTimeout(()=>s.classList.remove('on'),ms);
+};
+const foot=t=>{
+  const f=$('#ft');f.style.opacity=0;
+  setTimeout(()=>{f.textContent=t;f.style.opacity=1},260);
+};
+const mark=id=>$('#'+id).classList.add('done');
+const glitch=(e,c='gl')=>{
+  if(RM)return;e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c);
+};
+
+// 1. 404 Transponder Display
+const dp={mode:0, t:0};
+function showDisp(m){
+  $('#dInfo1').style.opacity = m===1 ? 1 : 0;
+  $('#dInfo2').style.opacity = m===2 ? 1 : 0;
+  dp.mode = m;
+}
+async function dispClick(){
+  if(S.lock)return;sfx('beep');
+  focus(922,342,460);
+  clearTimeout(dp.t);dp.t=setTimeout(()=>unfocus(),8000);
+  if(dp.mode===0){
+    showDisp(1);
+    live('Transponder shows Error 404. Destination not found. Cabin door open.');
+    await wait(2100);
+    glitch($('#dTextGroup'),'gl2');sfx('beep2');await wait(380);
+    showDisp(2);mark('disp404');
+    live('Screen shifts: You already missed the landing.');
+  } else {
+    showDisp(dp.mode===1 ? 2 : 1);
+  }
+}
+
+// 2. Skeleton 4A
+let skelACount=0;
+async function skelAClick(){
+  if(S.lock)return;sfx('bone');
+  focus(532,515,430);
+  skelACount++;
+  $('#eyeGlowA').setAttribute('opacity','.9');
+  $('#eyeGlowA2').setAttribute('opacity','.9');
+  $('#skullA').setAttribute('transform',`translate(526 486) rotate(${skelACount%2?4:-14})`);
+  mark('skelA');
+  if(skelACount===1){
+    say(["SEAT 4A IS BUCKLED IN.","THE MASK NEVER DROPPED."],4800);
+  } else {
+    say(["IT POINTS TOWARD","THE OPEN DOOR."],4400);
+  }
+  setTimeout(()=>unfocus(),4600);
+}
+
+// 3. Skeleton 4B
+let skelBCount=0;
+async function skelBClick(){
+  if(S.lock)return;sfx('bone');
+  focus(692,520,420);
+  skelBCount++;
+  $('#skullB').setAttribute('transform',`translate(686 496) rotate(${skelBCount%2?-8:16})`);
+  mark('skelB');
+  say(
+    skelBCount===1
+      ? ["PASSENGER IN 4B","HOLDING A 404 TICKET."]
+      : ["NO PULSE. NO FLIGHT PLAN.","STILL FALLING."],
+    4600
+  );
+  setTimeout(()=>unfocus(),4400);
+}
+
+// 4. Boarding Pass
+function passClick(){
+  if(S.lock)return;sfx('paper');
+  focus(838,760,290);
+  $('#passTxt').style.opacity=1;
+  mark('pass');
+  live('Boarding pass: Seat 404, Passenger none, Route no return, Status in freefall.');
+  clearTimeout(passClick.t);
+  passClick.t=setTimeout(()=>unfocus(),6200);
+}
+
+// 5. Open Cabin Door -> Breach / Ending
+async function doorClick(){
+  if(S.lock)return;S.lock=true;
+  clearTimeout(dp.t);unfocus(0);
+  B.classList.add('off');sfx('cut');
+  if(!S.scared){
+    S.scared=true;glitch($('#stage'));
+    await wait(500);
+    $('#scare').classList.add('on');sfx('scare');
+    await wait(RM?350:520);
+    $('#scare').classList.remove('on');
+  } else {
+    await wait(550);
+  }
+  $('#blk').classList.add('on');
+  $('#end').classList.add('on');
+  live('You stepped into the 404. No ground found.');
+  await wait(1200);$('#e1').classList.add('on');
+  await wait(2100);$('#e2').classList.add('on');
+  await wait(1600);$('#e3').classList.add('on');
+  $('#back').focus();
+}
+function backToCabin(){
+  $('#end').classList.remove('on');
+  ['e1','e2','e3'].forEach(i=>$('#'+i).classList.remove('on'));
+  $('#blk').classList.remove('on');
+  B.classList.remove('off');
+  S.lock=false;
+  say(["THE CABIN IS STILL FALLING."],3600);
+  foot('02:17 AM, Flight 404 — Back Inside');
+}
+$('#back').onclick=backToCabin;
+addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('#end').classList.contains('on')) backToCabin();
+});
+
+// Brace toggle button
+$('#turbBtn').onclick=()=>{
+  S.braced=!S.braced;
+  $('#turbBtn').setAttribute('aria-pressed',S.braced);
+  $('#turbBtn').textContent='Brace: '+(S.braced?'ON':'OFF');
+  sfx('gust');
+  say(S.braced?["BRACED FOR IMPACT.","TURBULENCE DAMPENED."]:["BRACE RELEASED.","FREEFALL ACCELERATING."],3200);
+};
+
+/* ---------- Sudden jump scares ---------- */
+let SC,jumpBusy=false,randOn=false;const cnt={};
+function shriek(){
+  try{
+    if(!SC)SC=new(window.AudioContext||window.webkitAudioContext)();SC.resume();
+    const t=SC.currentTime,m=SC.createGain();m.gain.value=.9;m.connect(SC.destination);
+    const nb=SC.createBuffer(1,SC.sampleRate*.6,SC.sampleRate),d=nb.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const s=SC.createBufferSource();s.buffer=nb;
+    const f=SC.createBiquadFilter();f.type='bandpass';f.Q.value=1.5;
+    f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(600,t+.5);
+    const g2=SC.createGain();g2.gain.setValueAtTime(.8,t);g2.gain.exponentialRampToValueAtTime(.001,t+.55);
+    s.connect(f);f.connect(g2);g2.connect(m);s.start(t);
+    [311,330,466,622].forEach(fr=>{
+      const o=SC.createOscillator(),g3=SC.createGain();o.type='sawtooth';
+      o.frequency.setValueAtTime(fr,t);o.frequency.exponentialRampToValueAtTime(fr*.5,t+.5);
+      g3.gain.setValueAtTime(.18,t);g3.gain.exponentialRampToValueAtTime(.001,t+.55);
+      o.connect(g3);g3.connect(m);o.start(t);o.stop(t+.6);
+    });
+  }catch(e){}
+}
+const SCLINES=[["IT WAS BEHIND YOU."],["DON'T LOOK BACK."],["SEAT 4C IS EMPTY NOW."],["IT FOLLOWED YOU IN."]];
+async function jump(delay=0){
+  if(jumpBusy||S.lock)return;jumpBusy=true;
+  if(delay)await wait(delay);
+  if(S.lock){jumpBusy=false;return}
+  B.classList.add('off');sfx('cut');            // the lights die
+  await wait(900);
+  if(S.lock){B.classList.remove('off');jumpBusy=false;return}
+  $('#scare').classList.add('on');shriek();      // sudden face
+  glitch($('#stage'));if(navigator.vibrate)navigator.vibrate([160,60,200]);
+  await wait(RM?300:420);
+  $('#scare').classList.remove('on');
+  await wait(700);
+  B.classList.remove('off');
+  say(SCLINES[Math.floor(Math.random()*SCLINES.length)],2600);
+  jumpBusy=false;
+}
+const SCH={skelA:[2,700],skelB:[1,1600],disp404:[2,2200],pass:[1,1800]};
+function trig(id){
+  cnt[id]=(cnt[id]||0)+1;const s=SCH[id];
+  if(s&&cnt[id]===s[0])jump(s[1]);
+  if(!randOn){randOn=true;(function nx(){setTimeout(()=>{if(!document.hidden&&!zoomed)jump(0);nx()},20000+Math.random()*20000)})()}
+}
+
+/* ---------- Wiring & Flashlight ---------- */
+const HND={
+  disp404:dispClick,
+  skelA:skelAClick,
+  skelB:skelBClick,
+  pass:passClick,
+  doorZone:doorClick
+};
+document.querySelectorAll('.obj').forEach(o=>{
+  o.addEventListener('click',()=>{HND[o.id]();trig(o.id)});
+  o.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();HND[o.id]();trig(o.id)}
+  });
+});
+svg.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.obj'))unfocus();
+});
+
+let px=0,py=0,pend=false;
+const light=e=>{
+  px=e.clientX;py=e.clientY;
+  if(!pend){
+    pend=true;
+    requestAnimationFrame(()=>{
+      pend=false;
+      const r=document.documentElement.style;
+      r.setProperty('--x',px+'px');
+      r.setProperty('--y',py+'px');
+    });
+  }
+};
+addEventListener('pointermove',light);
+addEventListener('pointerdown',light);
+
+/* ---------- Intro Sequence ---------- */
+/* ---------- Spider intro ---------- */
+function startMain(){
+  setTimeout(()=>B.classList.add('go'),100);
+  setTimeout(()=>B.classList.add('t1','slam'),900);
+  setTimeout(()=>B.classList.add('t2'),2200);
+  setTimeout(()=>B.classList.add('t3'),3400);
+  setTimeout(()=>svg.classList.add('ready'),4500);
+}
+function runIntro(){
+  const I=$('#intro'),sp=$('#spd'),lg=$('#legs'),fl=$('#iflash');
+  if(RM){I.remove();startMain();return}
+  const legs=[];
+  for(let i=0;i<8;i++)legs.push([el(lg,'path',{stroke:'#262a31','stroke-width':5}),el(lg,'path',{stroke:'#8996a4','stroke-width':1.1,opacity:.75})]);
+  const W=()=>innerWidth,Hh=()=>innerHeight;
+  const wp=[[-.08,.92],[.2,.84],[.34,.7],[.55,.64],[.6,.5]];
+  let x=wp[0][0]*W(),y=wp[0][1]*Hh(),rot=70,sc=.9,ph=0,v=0,vt=0,k=1,st=0,tS=0,tk=0,last=performance.now();
+  const setLegs=mv=>legs.forEach(([a,b],i)=>{
+    const s=i<4?-1:1,idx=i%4,fi=(idx-1.5)*.5,th=s>0?fi:Math.PI-fi,
+    w=Math.sin(ph+idx*1.7+(s>0?Math.PI:0))*(mv?.42:.1),a1=th+w,
+    kx=s*6+Math.cos(a1)*38,ky=-6+Math.sin(a1)*38,a2=a1+(s>0?1:-1)*(.9+w),
+    d=`M${s*6} -6L${kx} ${ky}L${kx+Math.cos(a2)*38} ${ky+Math.sin(a2)*38}`;
+    a.setAttribute('d',d);b.setAttribute('d',d);
+  });
+  const draw=()=>{sp.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`};
+  const tick=()=>{if(!SC||SC.state!=='running')return;const t=SC.currentTime,o=SC.createOscillator(),g=SC.createGain();o.type='square';o.frequency.value=800+Math.random()*1200;g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.001,t+.03);o.connect(g);g.connect(SC.destination);o.start(t);o.stop(t+.04)};
+  try{SC=new(window.AudioContext||window.webkitAudioContext)();SC.resume()}catch(e){}
+  addEventListener('pointerdown',()=>{if(SC)SC.resume()});
+  function walk(){ // afterwards: a small spider keeps crawling along the bottom edge
+    Object.assign(sp.style,{display:'',position:'fixed',zIndex:12,pointerEvents:'none',opacity:0});sc=.3;
+    let wt=12,wl=performance.now(),dr=1;
+    (function f(now){
+      const dt=Math.min(.05,(now-wl)/1000);wl=now;
+      if(wt>0){wt-=dt;if(wt<=0){dr=Math.random()<.5?1:-1;x=dr>0?-60:W()+60;y=Hh()*.965;rot=dr*90;sp.style.opacity=1}}
+      else{x+=dr*(Math.sin(now/180)>-.2?170:0)*dt;ph+=dt*18;setLegs(1);if(x>W()+80||x<-80){sp.style.opacity=0;wt=14+Math.random()*14}}
+      draw();requestAnimationFrame(f);
+    })(performance.now());
+  }
+  function frame(now){
+    if(st===4)return;
+    const dt=Math.min(.05,(now-last)/1000);last=now;tS+=dt;
+    if(st===0){ // crawl in twitchy bursts
+      vt-=dt;if(vt<=0){v=Math.random()<.65?1:0;vt=.15+Math.random()*.45}
+      const tx=wp[k][0]*W(),ty=wp[k][1]*Hh(),dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy)||1;
+      if(v){x+=dx/dist*260*dt;y+=dy/dist*260*dt;ph+=dt*22;rot+=((Math.atan2(dy,dx)*57.3+90)-rot)*.25;if((tk+=dt)>.06){tk=0;tick()}}
+      else ph+=dt*3;
+      setLegs(v);if(dist<14){k++;if(k>=wp.length){st=1;tS=0}}
+    }else if(st===1){ // freeze and shiver
+      ph+=dt*30;setLegs(0);x+=(Math.random()-.5)*2;if(tS>.9){st=2;tS=0}
+    }else if(st===2){ // leap at the screen
+      const u=Math.min(1,tS/.26);sc=.9+Math.pow(u,2.6)*22;x+=(W()*.5-x)*.25;y+=(Hh()*.52-y)*.25;rot*=.9;setLegs(1);ph+=dt*40;
+      if(u>=1){st=3;tS=0;fl.style.opacity=1;shriek();I.classList.add('gl');if(navigator.vibrate)navigator.vibrate([180,60,220]);sp.style.display='none';I.style.background='#000'}
+    }else if(st===3){
+      fl.style.opacity=Math.max(0,1-tS*5);
+      if(tS>.7){st=4;startMain();I.style.opacity=0;setTimeout(()=>{I.remove();document.body.appendChild(sp);walk()},450);return}
+    }
+    draw();requestAnimationFrame(frame);
+  }
+  draw();setLegs(0);requestAnimationFrame(frame);
+  $('#skip').onclick=()=>{if(st===4)return;st=4;I.remove();startMain()};
+}
+runIntro();
+})();
+</script>
+</body>
+</html>
