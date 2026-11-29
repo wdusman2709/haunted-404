@@ -1,2 +1,2 @@
 # haunted-404
-hi welcome
+hi welcome to 404 hackathon
